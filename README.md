@@ -93,7 +93,7 @@ The curated Hangul, Hanzi and Kanji starter sets are generated from word-frequen
 Requirements: **Node.js 20 or newer** and npm. No Docker, Python, database or global tooling is needed to run the app or its tests.
 
 ```bash
-git clone https://github.com/your-username/qalam-studio.git
+git clone https://github.com/PSA-dgi/Qalam-Studio.git
 cd qalam-studio
 npm install
 npm run dev
@@ -306,18 +306,6 @@ npm run generate:curated                     # requires Python + wordfreq
 - Focus rings are always visible (`:focus-visible`), motion respects `prefers-reduced-motion`, and the skip link reaches the main region.
 - Interface languages: **English** and **Persian (فارسی)**. Persian switches the whole document to `dir="rtl"`, uses logical CSS properties throughout and Vazirmatn for UI text. Script samples always set their own `dir="auto"`/`lang="und"` where needed so BiDi text is not forced.
 - Body and control contrast aims at WCAG AA. Status is never conveyed by colour alone: labels and icons accompany every coloured chip.
-
-## Deployment
-
-The production build is a **static single file** (`dist/index.html`) with all scripts, styles and interface fonts inlined by `vite-plugin-singlefile`. It can be opened from a file system or hosted on any static host.
-
-**GitHub Pages** — `.github/workflows/deploy-pages.yml` runs tests, builds with `npm run build -- --base=./`, uploads `dist/` and deploys it with `actions/deploy-pages`. The relative base flag keeps the inlined page working under `https://<user>.github.io/<repository>/` without touching `vite.config.ts`. In repository settings choose **Pages → Source: GitHub Actions** and push to `main`. See [`docs/REPOSITORY.md`](docs/REPOSITORY.md) for the one-time checklist.
-
-**CI** — `.github/workflows/ci.yml` runs lint, type-check, unit + shaping tests and the production build on pushes and pull requests, then runs the Playwright flow in Chromium. **CodeQL** analyses JavaScript/TypeScript on pushes, pull requests and a weekly schedule. Dependabot keeps npm and Actions up to date.
-
-## Browser support
-
-Current evergreen browsers: Chrome/Edge 111+, Firefox 115+, Safari 16.4+. The application relies on Pointer Events, the CSS Font Loading API (`FontFace`), `ResizeObserver`, ES2020 modules and Canvas-free SVG rendering. `Intl.Segmenter` is used when available for grapheme segmentation and falls back to code-point iteration. No WebAssembly is loaded at runtime for the application itself.
 
 ## License and credits
 
