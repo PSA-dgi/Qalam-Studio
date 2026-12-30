@@ -1,0 +1,71 @@
+{
+  "name": "qalam-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:shaping": "vitest run tests/shaping",
+    "e2e": "playwright test",
+    "check": "npm run lint && npm run typecheck && npm run test && npm run build",
+    "generate:names": "tsx scripts/generate-names.ts",
+    "generate:curated": "python3 scripts/generate-curated.py"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^6.0.2",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource-variable/vazirmatn": "^6.0.1",
+    "clsx": "2.1.1",
+    "fflate": "^0.8.4",
+    "opentype.js": "^2.0.2",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "tailwind-merge": "3.4.0",
+    "zustand": "^5.0.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@tailwindcss/vite": "4.1.17",
+    "@types/node": "22.19.17",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@typescript-eslint/eslint-plugin": "^8.79.0",
+    "@typescript-eslint/parser": "^8.79.0",
+    "@vitejs/plugin-react": "5.1.1",
+    "eslint": "^8.57.1",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.26",
+    "fontkit": "^2.0.4",
+    "harfbuzzjs": "^1.6.4",
+    "prettier": "^3.10.3",
+    "tailwindcss": "4.1.17",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vite": "7.3.7",
+    "vite-plugin-singlefile": "2.3.0",
+    "vitest": "^3.2.4"
+  },
+  "description": "Browser-only handwriting-to-font studio for Persian, Arabic, Latin, Indic, Hebrew, Thai, CJK and math — exports real TTF/OTF/WOFF.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "handwriting",
+    "font",
+    "opentype",
+    "ttf",
+    "persian",
+    "arabic",
+    "indic",
+    "shaping",
+    "browser-only",
+    "font-editor"
+  ]
+}
